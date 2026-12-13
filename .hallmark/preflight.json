@@ -1,0 +1,12 @@
+{
+  "scanned": "2026-12-13",
+  "findings": {
+    "fonts": "none",
+    "palette": "none",
+    "motion": "none",
+    "spacing": "none",
+    "framework": "empty folder"
+  },
+  "preserve": [],
+  "introduce": ["shape", "theme Squeeze", "earth palette by request", "large type", "gates"]
+}

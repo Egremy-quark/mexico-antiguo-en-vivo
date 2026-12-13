@@ -1,0 +1,158 @@
+/* Hallmark · shape: timeline · genre: playful · theme: Squeeze (deal 2/3, seed sitio-educativo-historia-prehisp-a256·d03e5a6d·2026-12-13·r0) · job: listen · draw: 7e795d
+ * hero: Poster · nav: none · footer: statement · imagery: type slots · signature: the line that fills from the olmecas to the mexicas · palette: amate by request
+ * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the line grows with scaleY so nothing jumps the fold */
+/* Hallmark · dismissed 77 · counted the landmarks: one cover and one timeline of seven cultures, then the footer, because the brief is a single scroll, not a strip of marketing sections */
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/base.css" layer(base);
+
+.cover {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: var(--space-lg);
+  padding-block: var(--space-2xl);
+}
+.cover h1 { color: var(--color-ink); }
+.acciones { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding-inline: var(--space-lg);
+  border: var(--rule-bar) solid var(--color-ink);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--color-ink);
+  font: 700 var(--text-md)/1 var(--font-body);
+  letter-spacing: 0;
+  text-transform: none;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-out), translate var(--dur-micro) var(--ease-out);
+}
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
+.btn-primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.btn:active { translate: 0 1px; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
+
+.ruta { position: relative; padding-bottom: var(--section-gap-l); }
+.linea {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gutter);
+  width: var(--space-xs);
+  pointer-events: none;
+}
+.linea-track, .linea-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+}
+.linea-track { background: var(--color-rule); }
+.linea-fill { background: var(--color-jade); transform-origin: top center; transform: scaleY(1); }
+.culturas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+  margin: 0;
+  padding: 0 0 0 calc(var(--gutter) + var(--space-lg));
+  list-style: none;
+}
+.cultura {
+  background: var(--color-paper-2);
+  border-radius: var(--radius-card);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  min-width: 0;
+}
+.slot {
+  min-height: 240px;
+  border-radius: var(--radius-control);
+}
+.slot svg {
+  display: block;
+  width: 100%;
+  height: 240px;
+}
+.slot text {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  fill: currentColor;
+}
+.cultura:nth-child(odd) .slot { background: var(--color-jade); color: var(--color-jade-ink); }
+.cultura:nth-child(even) .slot { background: var(--color-card); color: var(--color-card-ink); }
+.fechas, .lugar { font-weight: 700; }
+.lugar { color: var(--color-ink-2); font-weight: 500; }
+.datos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); }
+.datos li { max-width: 42ch; }
+.sabias {
+  background: var(--color-paper);
+  border-radius: var(--radius-control);
+  padding: var(--space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+.sabias h3 { font-size: var(--text-title); }
+.sabias p { max-width: 52ch; }
+
+.foot { padding-block: var(--section-gap); }
+.foot-line {
+  margin: 0;
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-size: var(--text-display-s);
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+.redes { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
+.redes a {
+  font-weight: 700;
+  font-size: var(--text-md);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.redes a:hover { color: var(--color-accent); }
+.redes a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.js .cultura {
+  opacity: 0;
+  transform: translateY(var(--space-sm));
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+}
+.js .cultura.is-in { opacity: 1; transform: none; }
+
+@media (min-width: 60rem) {
+  .linea { left: 50%; translate: -50% 0; }
+  .culturas {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: var(--space-3xl);
+    padding-left: 0;
+  }
+  .cultura--a { grid-column: 1; }
+  .cultura--b { grid-column: 2; }
+  .cultura { padding: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  .acciones { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .js .cultura { transition: none; }
+  .js .cultura, .js .linea-fill { opacity: 1; transform: none; }
+  .js .linea-fill { transform: scaleY(1); }
+}
