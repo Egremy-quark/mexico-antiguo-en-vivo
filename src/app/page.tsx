@@ -5,10 +5,12 @@ import { Portada } from "@/components/Portada";
 
 export default function Page() {
   return (
-    <main>
-      <Portada />
-      <Linea culturas={culturas} />
+    <>
+      <main>
+        <Portada culturas={culturas} />
+        <Linea culturas={culturas} />
+      </main>
       <Pie />
-    </main>
+    </>
   );
 }

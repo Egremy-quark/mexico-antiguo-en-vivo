@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Gabarito, Manrope } from "next/font/google";
+import { League_Gothic, Newsreader } from "next/font/google";
 import "./globals.css";
 
-const gabarito = Gabarito({
-  weight: "800",
+const league = League_Gothic({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-gabarito",
+  variable: "--font-league",
 });
 
-const manrope = Manrope({
-  weight: ["500", "700"],
+const newsreader = Newsreader({
+  weight: ["400", "500"],
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-manrope",
+  variable: "--font-newsreader",
+  adjustFontFallback: false,
 });
 
 const titulo = "México Antiguo en Vivo";
@@ -41,9 +41,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${gabarito.variable} ${manrope.variable}`}>
+    <html lang="es" className={`${league.variable} ${newsreader.variable}`}>
       <body>
-        <style>{`/* Hallmark · shape: timeline · genre: playful · theme: Squeeze · job: listen · hero: Poster · nav: none · footer: statement · imagery: type slots · posture: restrained · v2.0.0 */`}</style>
         {children}
       </body>
     </html>

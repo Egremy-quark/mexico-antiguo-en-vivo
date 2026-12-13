@@ -1,5 +1,37 @@
 [
  {
+  "shape": "periódico mural",
+  "theme": "Paste-up",
+  "axes": "mid/display-condensed/earth-ochre",
+  "hero": "Ledge",
+  "nav": "none",
+  "footer": "mast",
+  "imagery": "none",
+  "photos": [],
+  "entry": "the to-scale timeline",
+  "fingerprint": "Bottom-aligned|Asymmetric spans|Bleed-colour|Solid|None|None",
+  "sections": [
+   "Hero",
+   "Olmecas",
+   "Mayas",
+   "Zapotecas",
+   "Teotihuacan",
+   "Toltecas",
+   "Purépechas",
+   "Mexicas",
+   "Footer"
+  ],
+  "signature": "the to-scale timeline",
+  "waived": [],
+  "prompt": "sitio educativo de historia prehispánica para niños",
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "job": "listen",
+  "draw": "d6b5cd",
+  "date": "2026-12-13"
+ },
+ {
   "shape": "Split Studio",
   "theme": "Squeeze",
   "axes": "light/geometric-sans/warm",
@@ -43,7 +75,9 @@
   ],
   "signature": "the line that fills from the olmecas to the mexicas",
   "waived": [],
-  "dismissed": ["77"],
+  "dismissed": [
+   "77"
+  ],
   "prompt": "línea del tiempo de los olmecas a los mexicas, paleta tierra, tipografía grande",
   "job": "listen",
   "draw": "7e795d",

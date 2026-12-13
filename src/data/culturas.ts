@@ -2,6 +2,8 @@ export type Cultura = {
   id: string;
   nombre: string;
   fechas: string;
+  /** Años para dibujar la línea del tiempo; negativos son a.C. Deben coincidir con `fechas`. */
+  anios: readonly [number, number];
   lugar: string;
   datos: readonly [string, string, string];
   sabias: string;
@@ -14,6 +16,7 @@ export const culturas: readonly Cultura[] = [
     id: "olmecas",
     nombre: "Olmecas",
     fechas: "1500 a.C. a 400 a.C.",
+    anios: [-1500, -400],
     lugar: "Sur de Veracruz y Tabasco.",
     datos: [
       "Tallaron cabezas gigantes en piedra de volcán.",
@@ -27,6 +30,7 @@ export const culturas: readonly Cultura[] = [
     id: "mayas",
     nombre: "Mayas",
     fechas: "2000 a.C. a 1521 d.C. Esplendor: 250 a 900 d.C.",
+    anios: [-2000, 1521],
     lugar: "Sureste de México y Centroamérica.",
     datos: [
       "Escribían con signos: reyes, cuentas y ritos.",
@@ -40,6 +44,7 @@ export const culturas: readonly Cultura[] = [
     id: "zapotecas",
     nombre: "Zapotecas",
     fechas: "500 a.C. a 1521 d.C.",
+    anios: [-500, 1521],
     lugar: "Oaxaca. Su gran ciudad fue Monte Albán.",
     datos: [
       "Monte Albán está en un cerro de Oaxaca.",
@@ -53,6 +58,7 @@ export const culturas: readonly Cultura[] = [
     id: "teotihuacan",
     nombre: "Teotihuacan",
     fechas: "100 a.C. a 650 d.C.",
+    anios: [-100, 650],
     lugar: "Estado de México.",
     datos: [
       "Fue una ciudad enorme, de varios pueblos.",
@@ -66,6 +72,7 @@ export const culturas: readonly Cultura[] = [
     id: "toltecas",
     nombre: "Toltecas",
     fechas: "900 a 1150 d.C.",
+    anios: [900, 1150],
     lugar: "Hidalgo. Su ciudad fue Tula.",
     datos: [
       "Tula fue su ciudad principal. También la llamaban Tollan.",
@@ -79,6 +86,7 @@ export const culturas: readonly Cultura[] = [
     id: "purepechas",
     nombre: "Purépechas",
     fechas: "1300 a 1530 d.C.",
+    anios: [1300, 1530],
     lugar: "Michoacán. Su capital fue Tzintzuntzan.",
     datos: [
       "Tzintzuntzan está junto al lago de Pátzcuaro.",
@@ -92,6 +100,7 @@ export const culturas: readonly Cultura[] = [
     id: "mexicas",
     nombre: "Mexicas",
     fechas: "1325 a 1521 d.C.",
+    anios: [1325, 1521],
     lugar: "Tenochtitlan, hoy el centro de la Ciudad de México.",
     datos: [
       "Fundaron su ciudad en un islote del lago de Texcoco.",

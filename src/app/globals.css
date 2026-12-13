@@ -1,158 +1,155 @@
-/* Hallmark · shape: timeline · genre: playful · theme: Squeeze (deal 2/3, seed sitio-educativo-historia-prehisp-a256·d03e5a6d·2026-12-13·r0) · job: listen · draw: 7e795d
- * hero: Poster · nav: none · footer: statement · imagery: type slots · signature: the line that fills from the olmecas to the mexicas · palette: amate by request
- * axes: light/geometric-sans/warm · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: E, the line grows with scaleY so nothing jumps the fold */
-/* Hallmark · dismissed 77 · counted the landmarks: one cover and one timeline of seven cultures, then the footer, because the brief is a single scroll, not a strip of marketing sections */
+/* Hallmark · shape: periódico mural · genre: playful · theme: Paste-up (deal 1/3, seed sitio-educativo-historia-prehisp-4798·d03e5a6d·2026-12-13·r0) · redesign: full
+ * hero: Ledge · nav: none · footer: mast · imagery: none · signature: la línea del tiempo a escala · pasteup: amate, jade, obsidiana, ocre, rojo · draw: d6b5cd
+ * axes: mid/display-condensed/earth-ochre · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: E, seven sections could read as one list, so neighbours never share a composition */
+/* Hallmark · hero-review: subagent · fix · 5 findings · 5 addressed · finish-review: subagent · fix · 6 findings · 6 addressed · rechecked by sloplint and in-thread */
+/* Hallmark · dismissed 28a · the photo slot sits below the hero, which is type and a chart, so lazy loading is right */
+/* Hallmark · dropped .cultura scroll script, .linea · the Paste-up theme reveals nothing; the time chart replaces the scroll line */
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/base.css" layer(base);
+
+body { isolation: isolate; line-height: 1.5; }
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: var(--fibra);
+  mix-blend-mode: multiply;
+}
+h1, h2 { text-transform: uppercase; max-width: none; }
+h1 { line-height: 0.95; }
+h2 { line-height: 1; }
+h3 { font-family: var(--font-body); font-weight: 500; }
+
+.sheet { background: var(--color-paper-3); box-shadow: var(--shadow-sheet); }
 
 .cover {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   gap: var(--space-lg);
-  padding-block: var(--space-2xl);
+  padding-block: var(--space-lg);
 }
-.cover h1 { color: var(--color-ink); }
-.acciones { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+.mural { padding: var(--space-md) var(--space-lg) var(--space-sm); rotate: -0.6deg; }
+.mural ol { margin: 0; padding: 0; list-style: none; }
+.mural a, .mural-eje { display: grid; grid-template-columns: 10rem minmax(0, 1fr); column-gap: var(--space-md); }
+.mural a { align-items: center; min-height: 44px; text-decoration: none; border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.mural a:hover .mural-nombre { text-decoration: underline; }
+.mural-nombre { font-size: var(--text-lead); font-weight: 500; white-space: nowrap; }
+.mural-pista { position: relative; height: var(--space-lg); }
+.mural-barra { position: absolute; top: 0; bottom: 0; background: var(--color-jade); }
+.mural-eje { position: relative; height: var(--space-xl); margin-left: calc(10rem + var(--space-md)); display: block; font-size: var(--text-md); }
+.mural-eje span { position: absolute; top: var(--space-2xs); white-space: nowrap; }
+.mural-eje span { translate: -50% 0; }
+.mural-eje span::before { content: ""; position: absolute; left: 50%; top: calc(-1 * var(--space-2xs)); height: var(--space-xs); border-left: var(--rule-hair) solid var(--color-ink); }
+/* cada barra lleva el color de la hoja o banda de su cultura */
+.mural a[href="#olmecas"] .mural-barra, .mural a[href="#toltecas"] .mural-barra { background: var(--color-ocre); }
+.mural a[href="#zapotecas"] .mural-barra { background: var(--color-ink); }
+.mural a[href="#mexicas"] .mural-barra { background: var(--color-rojo); }
+.cover-pie { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg) var(--space-2xl); }
 
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 48px;
+  min-height: 52px;
   padding-inline: var(--space-lg);
-  border: var(--rule-bar) solid var(--color-ink);
-  border-radius: var(--radius-control);
-  background: transparent;
+  font: 500 var(--text-md)/1.2 var(--font-body);
   color: var(--color-ink);
-  font: 700 var(--text-md)/1 var(--font-body);
-  letter-spacing: 0;
-  text-transform: none;
+  background: var(--color-paper-3);
+  box-shadow: 4px 4px 0 var(--color-ink);
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--dur-micro) var(--ease-out), translate var(--dur-micro) var(--ease-out);
+  transition: translate var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
 }
-.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); border-color: var(--color-accent); }
-.btn-primary:hover { background: var(--color-accent-2); border-color: var(--color-accent-2); }
-.btn:active { translate: 0 1px; }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.btn-primary { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn:hover { translate: 1px 1px; box-shadow: 3px 3px 0 var(--color-ink); }
+.btn:active { translate: 4px 4px; box-shadow: none; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 6px; }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; translate: none; }
 
-.ruta { position: relative; padding-bottom: var(--section-gap-l); }
-.linea {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--gutter);
-  width: var(--space-xs);
-  pointer-events: none;
-}
-.linea-track, .linea-fill {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--radius-pill);
-}
-.linea-track { background: var(--color-rule); }
-.linea-fill { background: var(--color-jade); transform-origin: top center; transform: scaleY(1); }
-.culturas {
-  display: flex;
-  flex-direction: column;
-  gap: var(--section-gap);
-  margin: 0;
-  padding: 0 0 0 calc(var(--gutter) + var(--space-lg));
-  list-style: none;
-}
-.cultura {
-  background: var(--color-paper-2);
-  border-radius: var(--radius-card);
-  padding: var(--space-lg);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-md);
-  min-width: 0;
-}
-.slot {
-  min-height: 240px;
-  border-radius: var(--radius-control);
-}
-.slot svg {
-  display: block;
-  width: 100%;
-  height: 240px;
-}
-.slot text {
-  font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  fill: currentColor;
-}
-.cultura:nth-child(odd) .slot { background: var(--color-jade); color: var(--color-jade-ink); }
-.cultura:nth-child(even) .slot { background: var(--color-card); color: var(--color-card-ink); }
-.fechas, .lugar { font-weight: 700; }
-.lugar { color: var(--color-ink-2); font-weight: 500; }
-.datos { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); }
-.datos li { max-width: 42ch; }
-.sabias {
-  background: var(--color-paper);
-  border-radius: var(--radius-control);
-  padding: var(--space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xs);
-}
-.sabias h3 { font-size: var(--text-title); }
-.sabias p { max-width: 52ch; }
+html { scroll-padding-top: 0; }
+.cultura { padding-block: var(--space-2xl); }
+.cultura-caja { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl) var(--gap-columns); align-items: start; }
+.cabeza { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+.fechas { font-size: var(--text-lead); font-weight: 500; }
+.datos { margin: 0; padding: 0; list-style: none; }
+.sabias { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-xl); min-width: 0; }
+.sabias p { font-size: var(--text-title); line-height: 1.25; }
+.slot { margin: 0; aspect-ratio: 16 / 9; width: 100%; }
+
+/* carteles: cada dato en su propia hoja */
+.carteles .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gap-columns); }
+.carteles .datos li { background: var(--color-paper-3); box-shadow: var(--shadow-sheet); padding: var(--space-xl) var(--space-lg); font-size: var(--text-title); line-height: 1.25; }
+.carteles .datos li:nth-child(1) { rotate: -1deg; }
+.carteles .datos li:nth-child(3) { rotate: 1deg; }
+.carteles .sabias { background: var(--color-accent); color: var(--color-accent-ink); box-shadow: var(--shadow-sheet); }
+
+/* hoja: los datos en una hoja rayada */
+.hoja .datos { background: var(--color-paper-3); box-shadow: var(--shadow-sheet); padding: var(--space-md) var(--space-xl); }
+.hoja .datos li { font-size: var(--text-title); line-height: 1.25; padding-block: var(--space-lg); border-bottom: var(--rule-hair) solid var(--color-rule-2); }
+.hoja .datos li:last-child { border-bottom: 0; }
+.hoja .sabias { background: var(--color-jade); color: var(--color-jade-ink); box-shadow: var(--shadow-sheet); }
+
+/* filas: los datos sobre el amate, separados con líneas */
+.filas .datos li { padding-block: var(--space-lg); border-top: var(--rule-hair) solid var(--color-ink); font-size: var(--text-title); line-height: 1.25; }
+.filas .sabias { background: var(--color-ink); color: var(--color-paper-3); box-shadow: var(--shadow-sheet); rotate: -1deg; }
+
+/* bandas: la página cambia de papel */
+.banda { padding-block: var(--section-gap-s); }
+.banda--jade { background: var(--color-jade); color: var(--color-jade-ink); }
+.banda--rojo { background: var(--color-rojo); color: var(--color-rojo-ink); }
+.banda .datos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--gap-columns); }
+.banda .datos li { padding-top: var(--space-md); border-top: var(--rule-hair) solid currentColor; font-size: var(--text-title); line-height: 1.25; }
+.banda .sabias { background: var(--color-paper-3); color: var(--color-ink); }
 
 .foot { padding-block: var(--section-gap); }
 .foot-line {
-  margin: 0;
-  max-width: 12ch;
   font-family: var(--font-display);
-  font-weight: var(--display-weight);
-  font-size: var(--text-display-s);
-  letter-spacing: var(--tracking-display);
+  font-size: var(--text-section);
   line-height: 1;
+  text-transform: uppercase;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
 }
 .redes { display: flex; flex-wrap: wrap; gap: var(--space-lg); list-style: none; margin: var(--space-xl) 0 0; padding: 0; }
-.redes a {
-  font-weight: 700;
-  font-size: var(--text-md);
-  text-decoration: none;
-  white-space: nowrap;
-}
-.redes a:hover { color: var(--color-accent); }
+.redes a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; white-space: nowrap; }
+.redes a:hover { text-decoration-thickness: 2px; }
 .redes a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
-.js .cultura {
-  opacity: 0;
-  transform: translateY(var(--space-sm));
-  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
-}
-.js .cultura.is-in { opacity: 1; transform: none; }
-
 @media (min-width: 60rem) {
-  .linea { left: 50%; translate: -50% 0; }
-  .culturas {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: var(--space-3xl);
-    padding-left: 0;
-  }
-  .cultura--a { grid-column: 1; }
-  .cultura--b { grid-column: 2; }
-  .cultura { padding: var(--space-xl); }
+  .cultura-caja { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .cultura-caja > * { grid-column: 1 / -1; }
+  .carteles .cabeza { grid-column: 1 / 8; }
+  .carteles .sabias { grid-column: 8 / -1; grid-row: 1; rotate: 1.5deg; }
+  .carteles--vuelta .cabeza { grid-column: 1 / -1; grid-row: auto; }
+  .carteles--vuelta .sabias { grid-column: 5 / -1; grid-row: auto; rotate: -1deg; }
+  .hoja .cabeza { grid-column: 1 / 6; grid-row: 1; }
+  .hoja .datos { grid-column: 6 / -1; grid-row: 1 / span 2; }
+  .hoja .sabias { grid-column: 1 / 6; grid-row: 2; }
+  .hoja--vuelta .cabeza { grid-column: 1 / -1; grid-row: 1; }
+  .hoja--vuelta .datos { grid-column: 1 / 8; grid-row: 2; }
+  .hoja--vuelta .sabias { grid-column: 8 / -1; grid-row: 2; }
+  .filas .cabeza { grid-column: 1 / 6; grid-row: 1; }
+  .filas .datos { grid-column: 6 / -1; grid-row: 1 / span 2; }
+  .filas .sabias { grid-column: 1 / 5; grid-row: 2; }
+  .banda .sabias { grid-column: 3 / 11; }
+  .slot { grid-column: 1 / -1; }
 }
 @media (max-width: 40rem) {
-  .acciones { flex-direction: column; align-items: flex-start; }
+  .mural { padding-inline: var(--space-sm); }
+  .mural a { grid-template-columns: 8rem minmax(0, 1fr); column-gap: var(--space-xs); }
+  .mural-eje { margin-left: calc(8rem + var(--space-xs)); }
+  .mural-eje span:nth-child(odd) { display: none; }
+  .sabias { padding: var(--space-lg); }
+  .hoja .datos { padding-inline: var(--space-lg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .btn, .js .cultura { transition: none; }
-  .js .cultura, .js .linea-fill { opacity: 1; transform: none; }
-  .js .linea-fill { transform: scaleY(1); }
+  .btn { transition: none; }
 }
